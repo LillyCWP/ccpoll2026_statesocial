@@ -1,0 +1,20 @@
+# System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
+.pnpm-store
+
+# IDEs
+.vscode/
+.idea/
+
+# Build
+dist/
+build/
+.cache/
