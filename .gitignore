@@ -18,3 +18,7 @@ node_modules/
 dist/
 build/
 .cache/
+
+*.gsheet
+*.gslides
+*.gdoc

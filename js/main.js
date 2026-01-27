@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Common Chart Options - Western Theme
     const chartOptions = {
-        series: [63, 37], // Example matching "Endangered Species Act" split (approx)
+        series: (window.pollData && window.pollData.series) ? window.pollData.series : [63, 37], // Use dynamic data if available
+
         chart: {
             type: 'donut',
             fontFamily: 'Inter, sans-serif',
@@ -17,9 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
             },
             background: 'transparent'
         },
-        labels: ['Strongly Support', 'Somewhat Support'],
+        labels: (window.pollData && window.pollData.labels) ? window.pollData.labels : ['Strongly Support', 'Somewhat Support'],
         // Bright Western Palette: Bright Teal, Pop Orange, Sunny Yellow, Brighter Sage
-        colors: ['#0D9488', '#F97316', '#FACC15', '#4ADE80'],
+        colors: (window.pollData && window.pollData.colors) ? window.pollData.colors : ['#0D9488', '#F97316', '#FACC15', '#4ADE80'],
         plotOptions: {
             pie: {
                 donut: {
