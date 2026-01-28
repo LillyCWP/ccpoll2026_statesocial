@@ -37,13 +37,34 @@ The current design is a **"Hybrid Bright Western"** style:
 *   **Visuals**: Clean, white background (Mountains removed).
 
 ### Landscape (1200x630)
-*   **Layout**: Split 50/50.
-    *   Left: Chart.
-    *   Right: Large Text Group (Bottom aligned).
+*   **Layout**: Symmetrical Split (5/12 Chart vs 7/12 Content).
+*   **Header**: Full-width **Pop Orange** underline.
+    *   **Margins**: Strictly symmetrical `px-16` (64px) on both sides.
+    *   **Typography**: `h1` with `text-wrap: balance` to prevent orphans and distribute text evenly.
+*   **Vertical Balance**:
+    *   **Condensed Header**: Reduced height and lower bottom margin to pull body content upward.
+    *   **Body Centering**: The main content block (chart and text) is vertically centered (`justify-center`) within the remaining space between the header line and the footer.
 *   **Footer**: Pinned to bottom (`absolute bottom-0`).
-*   **Visuals**: Clean, white background (Mountains removed).
+
+## Design System & Typography
+
+The design follows a **"Hybrid Bright Western"** aesthetic:
+
+*   **Typography**: `Inter` (Google Fonts).
+    *   **Headers**: 60px ExtraBold, All-Caps, Tracking-tight. Uses `text-wrap: balance`.
+    *   **Captions**: 30px-48px (scaled), Light/Normal. Uses `text-wrap: pretty` for readability.
+    *   **Percentages**: Massive 128px Bold for immediate impact.
+*   **Color Palette**:
+    *   **Teal**: `#0D9488` (Titles & Primary accents)
+    *   **Pop Orange**: `#F97316` (Underlines & Highlighting)
+    *   **Dark Gray**: `#1F2937` (Main body text)
+*   **Symmetry Rule**: All horizontal gaps must be symmetrical. The left margin of the title must match the right boundary of the underline and the right padding of the legend.
 
 ## Usage
+
+1.  Open `index.html` to preview the templates.
+2.  Run `python generate.py` to batch-process all poll questions from the CSV data.
+3.  Output is saved to the `/output` directory as high-resolution PNGs.
 
 1.  Open `index.html` in any modern web browser.
 2.  Requires an internet connection for Tailwind CSS and ApexCharts CDNs.

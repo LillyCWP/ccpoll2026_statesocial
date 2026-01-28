@@ -69,4 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Verify user might want side-legend for landscape? Keeping bottom for now to ensure consistency.
     const chart2 = new ApexCharts(document.querySelector("#chart-landscape"), options2);
     chart2.render();
+
+    // Apply custom legend colors from data-attributes (to resolve HTML linting issues)
+    document.querySelectorAll('.legend-dot').forEach(dot => {
+        if (dot.dataset.color) {
+            dot.style.backgroundColor = dot.dataset.color;
+        }
+    });
 });

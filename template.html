@@ -36,7 +36,6 @@
 
     <style>
         /* Tailwind config handles most styles, custom overrides in css/styles.css */
-
         /* Media Queries for visibility control */
         @media (max-width: 1150px) {
             #land-container {
@@ -61,8 +60,11 @@
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">
+        {{ poll_data_json | safe }}
+    </div>
     <script>
-        window.pollData = {{ poll_data_json | safe }};
+        window.pollData = JSON.parse(document.getElementById('poll-data').textContent);
     </script>
 </head>
 
@@ -74,22 +76,22 @@
         <p class="text-gray-600">Generated for: {{ question }} ({{ state }})</p>
     </div>
 
-    <!-- 1. Instagram Portrait: 1080x1350 scaled to 0.5 (540x675) -->
     <div id="insta-container" class="preview-container relative shadow-2xl bg-white animate-fade-in"
         style="width: 540px; height: 675px; animation-delay: 0.1s;">
-        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-4 relative pb-40"
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-40"
             style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
 
             <!-- Header: V1 Style (Inter, clean, subhead) -->
             <div class="px-16 text-center">
-                <h1 class="text-7xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight">
+                <h1
+                    class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto">
                     {{ question }}
                 </h1>
-                <div class="w-full h-2 bg-western-pop mx-auto rounded-full mb-2"></div>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-2"></div>
             </div>
 
-            <!-- Content Area - Optimized spacing -->
-            <div class="flex-grow flex flex-col items-center justify-start px-8 relative z-10 mt-4">
+            <!-- Content Area - Centered block -->
+            <div class="flex-grow flex flex-col items-center justify-center px-8 relative z-10 pt-4">
 
                 <!-- Main Visual Group with Relative Layout -->
                 <div class="relative w-full flex flex-col items-center">
@@ -99,14 +101,15 @@
 
                         <!-- Chart Container -->
                         <div class="flex justify-center -ml-20 relative z-10">
-                            <div id="chart-portrait" class="w-[850px] -mb-28 mt-4 relative"></div>
+                            <div id="chart-portrait" class="w-[750px] -mb-24 mt-4 relative"></div>
                         </div>
 
                         <!-- Legend - Relative Positioning -->
                         <div class="flex flex-col items-start gap-4 z-30 w-64 mt-20 -ml-12">
                             {% for item in legend_items %}
                             <div class="flex flex-row items-center gap-4 w-full justify-start">
-                                <div class="w-8 h-8 rounded-full bg-[{{ item.color }}] shrink-0"></div>
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="{{ item.color }}">
+                                </div>
                                 <span class="text-2xl text-gray-500 font-bold text-left leading-tight">{{ item.label
                                     }}</span>
                             </div>
@@ -115,23 +118,21 @@
                     </div>
 
                     <!-- Big Percent (Centered) -->
-                    <div class="flex flex-col justify-center items-center relative z-20 mt-10 mb-4">
+                    <div class="flex flex-col justify-center items-center relative z-20 mt-12 mb-4">
                         <span
                             class="text-[12rem] font-bold text-gray-800 leading-none tracking-tighter drop-shadow-sm">{{
-                            total_percent }}%</span>
+                            total_percent }}{% if '%' not in total_percent %}%{% endif %}</span>
                         <span
                             class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-4 leading-none text-center">{{
-                            subhead }}<br> <span
-                                class="text-7xl text-western-pop font-black leading-tight">TOTAL</span></span>
+                            subhead }}</span>
                     </div>
 
                 </div>
 
                 <!-- Description Text - Smaller -->
-                <div class="w-full max-w-4xl text-center mt-2 px-4">
+                <div class="w-full max-w-4xl text-center mt-2 px-4 [text-wrap:pretty]">
                     <p class="text-3xl text-gray-700 leading-snug font-light">
-                        proposals regarding <span class="font-bold border-b-4 border-western-yellow text-gray-800">{{
-                            question }}</span>
+                        {{ caption | safe }}
                     </p>
                 </div>
 
@@ -143,7 +144,7 @@
                 <div
                     class="w-full flex items-center justify-between z-20 relative px-12 pb-6 bg-white border-t border-gray-100 pt-4">
                     <p class="text-gray-400 text-xl font-medium tracking-wide">
-                        15th Annual Conservation in the West Poll
+                        16th Annual Conservation in the West Poll
                     </p>
                     <img src="assets/logo.jpg" alt="State of the Rockies Project"
                         class="h-16 object-contain opacity-80 mix-blend-multiply">
@@ -158,40 +159,39 @@
         <div id="land-box" class="template-wrapper bg-white flex flex-col pt-12 relative pb-24"
             style="width: 1200px; min-height: 630px; overflow: visible; transform: scale(0.6); transform-origin: top left;">
 
-            <!-- Header -->
-            <div class="px-16 flex items-center gap-6 mb-4">
-                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase">
+            <!-- Header: Full-width Underline Style -->
+            <div class="px-16 mb-8 min-h-[100px]">
+                <h1
+                    class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]">
                     {{ question }}
                 </h1>
-                <div class="flex-grow h-1 bg-western-pop rounded-full mt-2"></div>
+                <div class="w-full h-1 bg-western-pop rounded-full"></div>
             </div>
 
             <!-- Content Area -->
             <div class="flex-grow flex flex-row px-12 relative z-10">
 
                 <!-- Left: Chart -->
-                <div class="w-5/12 flex flex-col items-center justify-center -mt-12">
+                <div class="w-5/12 flex flex-col items-center justify-center">
                     <div id="chart-landscape" class="w-full scale-125 origin-center"></div>
                 </div>
 
                 <!-- Right: Text Content -->
-                <div class="w-7/12 flex flex-col justify-end pl-0 pr-12 pt-8 pb-12 h-full">
-                    <div class="flex flex-row items-center gap-6 mb-6">
-                        <span class="text-[8rem] font-bold text-gray-800 leading-none tracking-tighter">{{ total_percent
-                            }}%</span>
-                        <div class="flex flex-col justify-center">
-                            <span
-                                class="text-4xl text-gray-500 font-medium uppercase tracking-wide leading-none mb-2">{{
+                <div class="w-7/12 flex flex-col justify-center pl-0 pr-12 py-0 h-full">
+                    <div class="flex flex-row items-end gap-6 mb-4">
+                        <span
+                            class="text-[8rem] font-bold text-gray-800 leading-[0.85] tracking-tighter ml-[-0.5rem]">{{
+                            total_percent
+                            }}{% if '%' not in total_percent %}%{% endif %}</span>
+                        <div class="flex flex-col justify-end pb-1">
+                            <span class="text-4xl text-gray-500 font-medium uppercase tracking-wide leading-none">{{
                                 subhead }}</span>
-                            <span
-                                class="text-4xl text-western-pop font-bold uppercase tracking-wide leading-none">TOTAL</span>
                         </div>
                     </div>
 
-                    <div>
+                    <div class="[text-wrap:pretty]">
                         <p class="text-5xl text-gray-800 leading-tight font-light">
-                            <span class="font-bold border-b-4 border-western-yellow">{{ question }}</span> is a
-                            serious problem
+                            {{ caption | safe }}
                         </p>
                     </div>
 
@@ -199,7 +199,7 @@
                     <div class="flex flex-row gap-6 mt-8">
                         {% for item in legend_items %}
                         <div class="flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[{{ item.color }}]"></div>
+                            <div class="w-6 h-6 rounded-full legend-dot" data-color="{{ item.color }}"></div>
                             <span class="text-2xl text-gray-500 font-medium">{{ item.label }}</span>
                         </div>
                         {% endfor %}
@@ -212,7 +212,7 @@
                 <div
                     class="w-full flex items-center justify-between z-20 relative px-8 pb-3 border-t border-gray-100 pt-2">
                     <p class="text-gray-400 text-lg font-medium tracking-wide">
-                        15th Annual Conservation in the West Poll
+                        16th Annual Conservation in the West Poll
                     </p>
                     <img src="assets/logo.jpg" alt="State of the Rockies Project"
                         class="h-10 object-contain opacity-80 mix-blend-multiply">
