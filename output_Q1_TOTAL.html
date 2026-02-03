@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loss of natural areas - Infographic Generator</title>
+    <title>Loss of habitat for fish and wildlife - Infographic Generator</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,6 @@
 
     <style>
         /* Tailwind config handles most styles, custom overrides in css/styles.css */
-
         /* Media Queries for visibility control */
         @media (max-width: 1150px) {
             #land-container {
@@ -61,8 +60,11 @@
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">
+        {"series": [53, 33, 13], "labels": ["Seriousness High", "Seriousness Mid", "Not a Problem"], "colors": ["#0D9488", "#2DD4BF", "#D1D5DB"]}
+    </div>
     <script>
-        window.pollData = {"series": [65, 20, 10, 5], "labels": ["Extremely / Very Serious", "Somewhat Serious", "Not a Problem", "DK/Ref"], "colors": ["#0D9488", "#F97316", "#D1D5DB", "#FFFFFF"]};
+        window.pollData = JSON.parse(document.getElementById('poll-data').textContent);
     </script>
 </head>
 
@@ -71,25 +73,27 @@
     <!-- Header / Controls -->
     <div class="text-center mb-8 animate-fade-in">
         <h1 class="text-3xl font-bold text-gray-800 mb-2 tracking-tight">Consumer Generator</h1>
-        <p class="text-gray-600">Generated for: Loss of natural areas (TOTAL)</p>
+        <p class="text-gray-600">Generated for: Loss of habitat for fish and wildlife (TOTAL)</p>
     </div>
 
-    <!-- 1. Instagram Portrait: 1080x1350 scaled to 0.5 (540x675) -->
     <div id="insta-container" class="preview-container relative shadow-2xl bg-white animate-fade-in"
         style="width: 540px; height: 675px; animation-delay: 0.1s;">
-        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-4 relative pb-40"
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-40"
             style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
 
             <!-- Header: V1 Style (Inter, clean, subhead) -->
             <div class="px-16 text-center">
-                <h1 class="text-7xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight">
-                    Loss of natural areas
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto"
+                    style="color: #0D9488">
+                    Loss of habitat for fish and wildlife
                 </h1>
-                <div class="w-full h-2 bg-western-pop mx-auto rounded-full mb-2"></div>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-2"
+                    style="background-color: #F97316"></div>
             </div>
 
-            <!-- Content Area - Optimized spacing -->
-            <div class="flex-grow flex flex-col items-center justify-start px-8 relative z-10 mt-4">
+            <!-- Content Area - Centered block -->
+            <div
+                class="flex-grow flex flex-col items-center justify-center px-8 relative z-10 pt-4">
 
                 <!-- Main Visual Group with Relative Layout -->
                 <div class="relative w-full flex flex-col items-center">
@@ -99,24 +103,29 @@
 
                         <!-- Chart Container -->
                         <div class="flex justify-center -ml-20 relative z-10">
-                            <div id="chart-portrait" class="w-[850px] -mb-28 mt-4 relative"></div>
+                            <div id="chart-portrait"
+                                class="w-[750px] -mb-24 mt-4 relative">
+                            </div>
                         </div>
 
                         <!-- Legend - Relative Positioning -->
                         <div class="flex flex-col items-start gap-4 z-30 w-64 mt-20 -ml-12">
                             
                             <div class="flex flex-row items-center gap-4 w-full justify-start">
-                                <div class="w-8 h-8 rounded-full bg-[#0D9488] shrink-0"></div>
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#0D9488">
+                                </div>
                                 <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Extremely / Very Serious</span>
                             </div>
                             
                             <div class="flex flex-row items-center gap-4 w-full justify-start">
-                                <div class="w-8 h-8 rounded-full bg-[#F97316] shrink-0"></div>
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#2DD4BF">
+                                </div>
                                 <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Somewhat Serious</span>
                             </div>
                             
                             <div class="flex flex-row items-center gap-4 w-full justify-start">
-                                <div class="w-8 h-8 rounded-full bg-[#D1D5DB] shrink-0"></div>
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#D1D5DB">
+                                </div>
                                 <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Not a Problem</span>
                             </div>
                             
@@ -124,20 +133,22 @@
                     </div>
 
                     <!-- Big Percent (Centered) -->
-                    <div class="flex flex-col justify-center items-center relative z-20 mt-10 mb-4">
+                    <div
+                        class="flex flex-col justify-center items-center relative z-20 mt-4 mb-2">
                         <span
-                            class="text-[12rem] font-bold text-gray-800 leading-none tracking-tighter drop-shadow-sm">65%</span>
+                            class="text-[12rem] font-bold text-gray-800 leading-none tracking-tighter drop-shadow-sm">86%</span>
                         <span
-                            class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-4 leading-none text-center">SERIOUS PROBLEM<br> <span
-                                class="text-7xl text-western-pop font-black leading-tight">TOTAL</span></span>
+                            class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-1 leading-none text-center">of westerners believe</span>
                     </div>
 
                 </div>
 
                 <!-- Description Text - Smaller -->
-                <div class="w-full max-w-4xl text-center mt-2 px-4">
-                    <p class="text-3xl text-gray-700 leading-snug font-light">
-                        proposals regarding <span class="font-bold border-b-4 border-western-yellow text-gray-800">Loss of natural areas</span>
+                <div
+                    class="w-full max-w-4xl text-center mt-1 px-4 [text-wrap:pretty]">
+                    <p
+                        class="text-[2.1rem] text-gray-700 leading-snug font-light">
+                        <span class='font-bold border-b-4 border-western-yellow'>loss of habitat for fish and wildlife</span> is a serious problem in their state.
                     </p>
                 </div>
 
@@ -149,10 +160,9 @@
                 <div
                     class="w-full flex items-center justify-between z-20 relative px-12 pb-6 bg-white border-t border-gray-100 pt-4">
                     <p class="text-gray-400 text-xl font-medium tracking-wide">
-                        15th Annual Conservation in the West Poll
+                        16th Annual Conservation in the West Poll
                     </p>
-                    <img src="assets/logo.jpg" alt="State of the Rockies Project"
-                        class="h-16 object-contain opacity-80 mix-blend-multiply">
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-16 object-contain">
                 </div>
             </div>
         </div>
@@ -164,57 +174,57 @@
         <div id="land-box" class="template-wrapper bg-white flex flex-col pt-12 relative pb-24"
             style="width: 1200px; min-height: 630px; overflow: visible; transform: scale(0.6); transform-origin: top left;">
 
-            <!-- Header -->
-            <div class="px-16 flex items-center gap-6 mb-4">
-                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase">
-                    Loss of natural areas
+            <!-- Header: Full-width Underline Style -->
+            <div class="px-16 mb-8 min-h-[100px]">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]"
+                    style="color: #0D9488">
+                    Loss of habitat for fish and wildlife
                 </h1>
-                <div class="flex-grow h-1 bg-western-pop rounded-full mt-2"></div>
+                <div class="w-full h-1 bg-western-pop rounded-full" style="background-color: #F97316"></div>
             </div>
 
             <!-- Content Area -->
             <div class="flex-grow flex flex-row px-12 relative z-10">
 
                 <!-- Left: Chart -->
-                <div class="w-5/12 flex flex-col items-center justify-center -mt-12">
-                    <div id="chart-landscape" class="w-full scale-125 origin-center"></div>
+                <div class="w-5/12 flex flex-col items-center justify-center">
+                    <div id="chart-landscape" class="w-full scale-105 origin-center"></div>
                 </div>
 
                 <!-- Right: Text Content -->
-                <div class="w-7/12 flex flex-col justify-end pl-0 pr-12 pt-8 pb-12 h-full">
-                    <div class="flex flex-row items-center gap-6 mb-6">
-                        <span class="text-[8rem] font-bold text-gray-800 leading-none tracking-tighter">65%</span>
-                        <div class="flex flex-col justify-center">
+                <div class="w-7/12 flex flex-col justify-center pl-0 pr-16 py-0 h-full">
+                    <div class="flex flex-row items-end gap-6 mb-2">
+                        <span
+                            class="text-[7rem] font-bold text-gray-800 leading-[0.85] tracking-tighter ml-[-0.5rem]">86%</span>
+                        <div
+                            class="flex flex-col justify-end pb-1 text-left ">
                             <span
-                                class="text-4xl text-gray-500 font-medium uppercase tracking-wide leading-none mb-2">SERIOUS PROBLEM</span>
-                            <span
-                                class="text-4xl text-western-pop font-bold uppercase tracking-wide leading-none">TOTAL</span>
+                                class="text-3xl text-gray-500 font-medium uppercase tracking-wide leading-tight  text-left w-96">of westerners believe</span>
                         </div>
                     </div>
 
-                    <div>
-                        <p class="text-5xl text-gray-800 leading-tight font-light">
-                            <span class="font-bold border-b-4 border-western-yellow">Loss of natural areas</span> is a
-                            serious problem
+                    <div class="[text-wrap:pretty]">
+                        <p class="text-4xl text-gray-800 leading-[1.1] font-light">
+                            <span class='font-bold border-b-4 border-western-yellow'>loss of habitat for fish and wildlife</span> is a serious problem in their state.
                         </p>
                     </div>
 
                     <!-- Legend -->
-                    <div class="flex flex-row gap-6 mt-8">
+                    <div class="flex flex-row gap-6 mt-6">
                         
                         <div class="flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#0D9488]"></div>
-                            <span class="text-2xl text-gray-500 font-medium">Extremely / Very Serious</span>
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#0D9488"></div>
+                            <span class="text-xl text-gray-500 font-medium">Extremely / Very Serious</span>
                         </div>
                         
                         <div class="flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#F97316]"></div>
-                            <span class="text-2xl text-gray-500 font-medium">Somewhat Serious</span>
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#2DD4BF"></div>
+                            <span class="text-xl text-gray-500 font-medium">Somewhat Serious</span>
                         </div>
                         
                         <div class="flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full bg-[#D1D5DB]"></div>
-                            <span class="text-2xl text-gray-500 font-medium">Not a Problem</span>
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#D1D5DB"></div>
+                            <span class="text-xl text-gray-500 font-medium">Not a Problem</span>
                         </div>
                         
                     </div>
@@ -226,10 +236,9 @@
                 <div
                     class="w-full flex items-center justify-between z-20 relative px-8 pb-3 border-t border-gray-100 pt-2">
                     <p class="text-gray-400 text-lg font-medium tracking-wide">
-                        15th Annual Conservation in the West Poll
+                        16th Annual Conservation in the West Poll
                     </p>
-                    <img src="assets/logo.jpg" alt="State of the Rockies Project"
-                        class="h-10 object-contain opacity-80 mix-blend-multiply">
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-10 object-contain">
                 </div>
             </div>
 

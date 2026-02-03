@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies paying for clean-up - Infographic Generator</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        western: {
+                            teal: '#0D9488', // Teal-600
+                            pop: '#F97316',  // Orange-500
+                            yellow: '#FACC15', // Yellow-400
+                            sage: '#4ADE80', // Green-400
+                            dark: '#1F2937', // Gray-800
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Tailwind config handles most styles, custom overrides in css/styles.css */
+        /* Media Queries for visibility control */
+        @media (max-width: 1150px) {
+            #land-container {
+                display: none !important;
+            }
+
+            #insta-container {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1151px) {
+            #insta-container {
+                display: none !important;
+            }
+
+            #land-container {
+                display: block !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">
+        {"series": [74, 15, 10], "labels": ["Strongly Support", "Somewhat Support", "Oppose"], "colors": ["#0D9488", "#2DD4BF", "#D1D5DB"]}
+    </div>
+    <script>
+        window.pollData = JSON.parse(document.getElementById('poll-data').textContent);
+    </script>
+</head>
+
+<body class="bg-gray-100 font-sans p-10 flex flex-col gap-10 items-center justify-center min-h-screen">
+
+    <!-- Header / Controls -->
+    <div class="text-center mb-8 animate-fade-in">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 tracking-tight">Consumer Generator</h1>
+        <p class="text-gray-600">Generated for: Companies paying for clean-up (TOTAL)</p>
+    </div>
+
+    <div id="insta-container" class="preview-container relative shadow-2xl bg-white animate-fade-in"
+        style="width: 540px; height: 675px; animation-delay: 0.1s;">
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-40"
+            style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
+
+            <!-- Header: V1 Style (Inter, clean, subhead) -->
+            <div class="px-16 text-center">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto"
+                    style="color: #0D9488">
+                    Companies paying for clean-up
+                </h1>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-2"
+                    style="background-color: #F97316"></div>
+            </div>
+
+            <!-- Content Area - Centered block -->
+            <div
+                class="flex-grow flex flex-col items-center justify-center px-8 relative z-10 pt-4">
+
+                <!-- Main Visual Group with Relative Layout -->
+                <div class="relative w-full flex flex-col items-center">
+
+                    <!-- Chart + Legend Container (Flex Row to avoid overlap) -->
+                    <div class="w-full flex flex-row items-start justify-center relative">
+
+                        <!-- Chart Container -->
+                        <div class="flex justify-center -ml-20 relative z-10">
+                            <div id="chart-portrait"
+                                class="w-[750px] -mb-24 mt-4 relative">
+                            </div>
+                        </div>
+
+                        <!-- Legend - Relative Positioning -->
+                        <div class="flex flex-col items-start gap-4 z-30 w-64 mt-20 -ml-12">
+                            
+                            <div class="flex flex-row items-center gap-4 w-full justify-start">
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#0D9488">
+                                </div>
+                                <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Strongly Support</span>
+                            </div>
+                            
+                            <div class="flex flex-row items-center gap-4 w-full justify-start">
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#2DD4BF">
+                                </div>
+                                <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Somewhat Support</span>
+                            </div>
+                            
+                            <div class="flex flex-row items-center gap-4 w-full justify-start">
+                                <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="#D1D5DB">
+                                </div>
+                                <span class="text-2xl text-gray-500 font-bold text-left leading-tight">Oppose</span>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Big Percent (Centered) -->
+                    <div
+                        class="flex flex-col justify-center items-center relative z-20 mt-4 mb-2">
+                        <span
+                            class="text-[12rem] font-bold text-gray-800 leading-none tracking-tighter drop-shadow-sm">89%</span>
+                        <span
+                            class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-1 leading-none text-center">of westerners <span class='font-extrabold' style='color:#0D9488'>support</span></span>
+                    </div>
+
+                </div>
+
+                <!-- Description Text - Smaller -->
+                <div
+                    class="w-full max-w-4xl text-center mt-1 px-4 [text-wrap:pretty]">
+                    <p
+                        class="text-[2.1rem] text-gray-700 leading-snug font-light">
+                        requiring oil and gas companies, rather than taxpayers, to pay for all clean-up and land restoration costs.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <!-- Footer Text & Logo -->
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-12 pb-6 bg-white border-t border-gray-100 pt-4">
+                    <p class="text-gray-400 text-xl font-medium tracking-wide">
+                        16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-16 object-contain">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Landscape: 1200x630 scaled to 0.6 (720x378) -->
+    <div id="land-container" class="preview-container relative shadow-2xl bg-white mt-10 animate-fade-in"
+        style="width: 720px; height: 378px; animation-delay: 0.2s;">
+        <div id="land-box" class="template-wrapper bg-white flex flex-col pt-12 relative pb-24"
+            style="width: 1200px; min-height: 630px; overflow: visible; transform: scale(0.6); transform-origin: top left;">
+
+            <!-- Header: Full-width Underline Style -->
+            <div class="px-16 mb-8 min-h-[100px]">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]"
+                    style="color: #0D9488">
+                    Companies paying for clean-up
+                </h1>
+                <div class="w-full h-1 bg-western-pop rounded-full" style="background-color: #F97316"></div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex-grow flex flex-row px-12 relative z-10">
+
+                <!-- Left: Chart -->
+                <div class="w-5/12 flex flex-col items-center justify-center">
+                    <div id="chart-landscape" class="w-full scale-105 origin-center"></div>
+                </div>
+
+                <!-- Right: Text Content -->
+                <div class="w-7/12 flex flex-col justify-center pl-0 pr-16 py-0 h-full">
+                    <div class="flex flex-row items-end gap-6 mb-2">
+                        <span
+                            class="text-[7rem] font-bold text-gray-800 leading-[0.85] tracking-tighter ml-[-0.5rem]">89%</span>
+                        <div
+                            class="flex flex-col justify-end pb-1 text-left ">
+                            <span
+                                class="text-3xl text-gray-500 font-medium uppercase tracking-wide leading-tight  text-left w-96">of westerners <span class='font-extrabold' style='color:#0D9488'>support</span></span>
+                        </div>
+                    </div>
+
+                    <div class="[text-wrap:pretty]">
+                        <p class="text-4xl text-gray-800 leading-[1.1] font-light">
+                            requiring oil and gas companies, rather than taxpayers, to pay for all clean-up and land restoration costs.
+                        </p>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="flex flex-row gap-6 mt-6">
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#0D9488"></div>
+                            <span class="text-xl text-gray-500 font-medium">Strongly Support</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#2DD4BF"></div>
+                            <span class="text-xl text-gray-500 font-medium">Somewhat Support</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="#D1D5DB"></div>
+                            <span class="text-xl text-gray-500 font-medium">Oppose</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-8 pb-3 border-t border-gray-100 pt-2">
+                    <p class="text-gray-400 text-lg font-medium tracking-wide">
+                        16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-10 object-contain">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

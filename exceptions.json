@@ -1,0 +1,268 @@
+{
+    "chart_types": {
+        "donut": "index.html",
+        "split": "split_bar.html",
+        "bar": "stacked_bar.html"
+    },
+    "default_chart": "stacked_bar.html",
+    "question_overrides": {
+        "Q11": {
+            "shrink_chart": true,
+            "extra_highlights": [
+                "rollbacks of laws"
+            ]
+        },
+        "Q12": {
+            "shrink_chart": true,
+            "extra_highlights": [
+                "funding cuts to management of"
+            ]
+        },
+        "Q15": {
+            "extra_highlights": [
+                "issues involving public lands, waters, and wildlife"
+            ]
+        },
+        "Q16": {
+            "chart_type": "split",
+            "caption_above_chart": true,
+            "legend_labels": {
+                "Seriousness_High": "Issues where people have more in common and we should be able to find common ground in order to get things done",
+                "Seriousness_Mid": "Issues where there are more partisan or other differences and that will make it very hard to get things done",
+                "Not_a_Problem": "Both/Neither/Unsure"
+            },
+            "subhead": "Issues involving public lands, waters, and wildlife are..."
+        },
+        "Q18": {
+            "chart_type": "donut",
+            "legend_labels": {
+                "Seriousness_High": "Strongly Support",
+                "Seriousness_Mid": "Somewhat Support",
+                "Not_a_Problem": "Total Oppose"
+            }
+        },
+        "Q19": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q20": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q21": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q22": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q23": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q24": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q25": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q26": {
+            "legend_labels": {
+                "Seriousness_High": "Major Threat",
+                "Seriousness_Mid": "Minor Threat",
+                "Not_a_Problem": "No threat"
+            }
+        },
+        "Q27": {
+            "chart_type": "split",
+            "hide_subhead": true,
+            "caption_above_chart": true,
+            "extra_padding_insta": true,
+            "legend_labels": {
+                "Seriousness_High": "Protecting clean water, clean air, and wildlife habitat while providing opportunities to visit and recreate on our national public lands",
+                "Seriousness_Mid": "Producing more domestic energy by maximizing the amount of national public lands available for responsible oil and gas drilling and mining",
+                "Not_a_Problem": "Both/Neither/Unsure"
+            }
+        },
+        "Q28": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "allowing Congress to override local resource management plans"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Total Support"
+            }
+        },
+        "Q29": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "fast-tracking oil, gas, and mining projects"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Total Support"
+            }
+        },
+        "Q30": {
+            "chart_type": "donut",
+            "legend_labels": {
+                "Seriousness_High": "Strongly Support",
+                "Seriousness_Mid": "Somewhat Support",
+                "Not_a_Problem": "Oppose"
+            }
+        },
+        "Q31": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "allow oil and gas companies access to lands"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Total Support"
+            }
+        },
+        "Q32": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "selling some national public lands"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Total Support"
+            }
+        },
+        "Q33": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "selling some national public lands"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Support",
+                "Seriousness_Mid": "Somewhat Support",
+                "Not_a_Problem": "Oppose"
+            }
+        },
+        "Q34": {
+            "chart_type": "donut",
+            "extra_highlights": [
+                "building industrial roads"
+            ],
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Total Support"
+            }
+        },
+        "Q35": {
+            "legend_labels": {
+                "Seriousness_High": "Strongly Support",
+                "Seriousness_Mid": "Somewhat Support",
+                "Not_a_Problem": "Oppose"
+            }
+        },
+        "Q36": {
+            "legend_labels": {
+                "Seriousness_High": "Strongly Oppose",
+                "Seriousness_Mid": "Somewhat Oppose",
+                "Not_a_Problem": "Support"
+            }
+        },
+        "Q37": {
+            "legend_labels": {
+                "Seriousness_High": "Extremely Important",
+                "Seriousness_Mid": "Very Important",
+                "Not_a_Problem": "Somewhat Important"
+            }
+        },
+        "Q38": {
+            "legend_labels": {
+                "Seriousness_High": "Definitely keep",
+                "Seriousness_Mid": "Probably keep",
+                "Not_a_Problem": "Definitely or probably remove"
+            }
+        },
+        "Q39": {
+            "fixed_stack": true,
+            "legend_labels": {
+                "Seriousness_High": "Very Concerned",
+                "Seriousness_Mid": "Somewhat Concerned",
+                "Not_a_Problem": "Not Concerned"
+            }
+        },
+        "Q40": {
+            "fixed_stack": true,
+            "legend_labels": {
+                "Seriousness_High": "Very Concerned",
+                "Seriousness_Mid": "Somewhat Concerned",
+                "Not_a_Problem": "Not Concerned"
+            }
+        },
+        "Q41": {
+            "legend_labels": {
+                "Seriousness_High": "Very Concerned",
+                "Seriousness_Mid": "Somewhat Concerned",
+                "Not_a_Problem": "Not Concerned"
+            }
+        },
+        "Q42": {
+            "legend_labels": {
+                "Seriousness_High": "Very Negative",
+                "Seriousness_Mid": "Somewhat Negative",
+                "Not_a_Problem": "Total Positive"
+            }
+        },
+        "Q43": {
+            "legend_labels": {
+                "Seriousness_High": "Very Negative",
+                "Seriousness_Mid": "Somewhat Negative",
+                "Not_a_Problem": "Total Positive"
+            }
+        },
+        "Q44": {
+            "legend_labels": {
+                "Seriousness_High": "Very Negative",
+                "Seriousness_Mid": "Somewhat Negative",
+                "Not_a_Problem": "Total Positive"
+            }
+        },
+        "Q46": {
+            "chart_type": "split",
+            "hide_subhead": true,
+            "caption_above_chart": true,
+            "legend_labels": {
+                "Seriousness_High": "Reducing our need for more coal, oil and gas by expanding our use of clean, renewable energy that can be generated in the US",
+                "Seriousness_Mid": "Drilling and mining for more coal, oil and gas wherever we can find it in the US",
+                "Not_a_Problem": "NA"
+            }
+        }
+    }
+}

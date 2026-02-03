@@ -83,15 +83,17 @@
 
             <!-- Header: V1 Style (Inter, clean, subhead) -->
             <div class="px-16 text-center">
-                <h1
-                    class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto"
+                    style="color: {{ header_color }}">
                     {{ question }}
                 </h1>
-                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-2"></div>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-2"
+                    style="background-color: {{ divider_color }}"></div>
             </div>
 
             <!-- Content Area - Centered block -->
-            <div class="flex-grow flex flex-col items-center justify-center px-8 relative z-10 pt-4">
+            <div
+                class="flex-grow flex flex-col items-center justify-center px-8 relative z-10 {% if shrink_chart %}pt-0{% else %}pt-4{% endif %}">
 
                 <!-- Main Visual Group with Relative Layout -->
                 <div class="relative w-full flex flex-col items-center">
@@ -101,7 +103,9 @@
 
                         <!-- Chart Container -->
                         <div class="flex justify-center -ml-20 relative z-10">
-                            <div id="chart-portrait" class="w-[750px] -mb-24 mt-4 relative"></div>
+                            <div id="chart-portrait"
+                                class="w-[750px] {% if shrink_chart %}-mb-32 mt-0{% else %}-mb-24 mt-4{% endif %} relative">
+                            </div>
                         </div>
 
                         <!-- Legend - Relative Positioning -->
@@ -110,7 +114,8 @@
                             <div class="flex flex-row items-center gap-4 w-full justify-start">
                                 <div class="w-8 h-8 rounded-full shrink-0 legend-dot" data-color="{{ item.color }}">
                                 </div>
-                                <span class="text-2xl text-gray-500 font-bold text-left leading-tight">{{ item.label
+                                <span class="text-2xl text-gray-500 font-bold text-left leading-tight">{{
+                                    item.label
                                     }}</span>
                             </div>
                             {% endfor %}
@@ -118,20 +123,23 @@
                     </div>
 
                     <!-- Big Percent (Centered) -->
-                    <div class="flex flex-col justify-center items-center relative z-20 mt-12 mb-4">
+                    <div
+                        class="flex flex-col justify-center items-center relative z-20 {% if shrink_chart %}mt-2 mb-1{% else %}mt-4 mb-2{% endif %}">
                         <span
                             class="text-[12rem] font-bold text-gray-800 leading-none tracking-tighter drop-shadow-sm">{{
                             total_percent }}{% if '%' not in total_percent %}%{% endif %}</span>
                         <span
-                            class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-4 leading-none text-center">{{
+                            class="text-4xl text-gray-500 font-bold uppercase tracking-wide mt-1 leading-none text-center">{{
                             subhead }}</span>
                     </div>
 
                 </div>
 
                 <!-- Description Text - Smaller -->
-                <div class="w-full max-w-4xl text-center mt-2 px-4 [text-wrap:pretty]">
-                    <p class="text-3xl text-gray-700 leading-snug font-light">
+                <div
+                    class="w-full max-w-4xl text-center {% if row_id == 'Q36' %}mt-0.5{% else %}mt-1{% endif %} px-4 [text-wrap:pretty]">
+                    <p
+                        class="{% if row_id == 'Q36' %}text-[2rem]{% else %}text-[2.1rem]{% endif %} text-gray-700 leading-snug font-light">
                         {{ caption | safe }}
                     </p>
                 </div>
@@ -146,8 +154,7 @@
                     <p class="text-gray-400 text-xl font-medium tracking-wide">
                         16th Annual Conservation in the West Poll
                     </p>
-                    <img src="assets/logo.jpg" alt="State of the Rockies Project"
-                        class="h-16 object-contain opacity-80 mix-blend-multiply">
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-16 object-contain">
                 </div>
             </div>
         </div>
@@ -161,11 +168,11 @@
 
             <!-- Header: Full-width Underline Style -->
             <div class="px-16 mb-8 min-h-[100px]">
-                <h1
-                    class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]"
+                    style="color: {{ header_color }}">
                     {{ question }}
                 </h1>
-                <div class="w-full h-1 bg-western-pop rounded-full"></div>
+                <div class="w-full h-1 bg-western-pop rounded-full" style="background-color: {{ divider_color }}"></div>
             </div>
 
             <!-- Content Area -->
@@ -173,34 +180,36 @@
 
                 <!-- Left: Chart -->
                 <div class="w-5/12 flex flex-col items-center justify-center">
-                    <div id="chart-landscape" class="w-full scale-125 origin-center"></div>
+                    <div id="chart-landscape" class="w-full scale-105 origin-center"></div>
                 </div>
 
                 <!-- Right: Text Content -->
-                <div class="w-7/12 flex flex-col justify-center pl-0 pr-12 py-0 h-full">
-                    <div class="flex flex-row items-end gap-6 mb-4">
+                <div class="w-7/12 flex flex-col justify-center pl-0 pr-16 py-0 h-full">
+                    <div class="flex flex-row items-end gap-6 mb-2">
                         <span
-                            class="text-[8rem] font-bold text-gray-800 leading-[0.85] tracking-tighter ml-[-0.5rem]">{{
+                            class="{% if fixed_stack %}text-[6rem]{% else %}text-[7rem]{% endif %} font-bold text-gray-800 leading-[0.85] tracking-tighter ml-[-0.5rem]">{{
                             total_percent
                             }}{% if '%' not in total_percent %}%{% endif %}</span>
-                        <div class="flex flex-col justify-end pb-1">
-                            <span class="text-4xl text-gray-500 font-medium uppercase tracking-wide leading-none">{{
+                        <div
+                            class="flex flex-col justify-end pb-1 text-left {% if row_id == 'Q16' %}flex-grow w-full{% endif %}">
+                            <span
+                                class="{% if fixed_stack %}text-[1.4rem]{% else %}text-3xl{% endif %} text-gray-500 font-medium uppercase tracking-wide leading-tight {% if fixed_stack %}whitespace-normal{% endif %} text-left {% if row_id == 'Q16' %}w-full text-2xl{% else %}w-96{% endif %}">{{
                                 subhead }}</span>
                         </div>
                     </div>
 
                     <div class="[text-wrap:pretty]">
-                        <p class="text-5xl text-gray-800 leading-tight font-light">
+                        <p class="text-4xl text-gray-800 leading-[1.1] font-light">
                             {{ caption | safe }}
                         </p>
                     </div>
 
                     <!-- Legend -->
-                    <div class="flex flex-row gap-6 mt-8">
+                    <div class="flex flex-row gap-6 mt-6">
                         {% for item in legend_items %}
                         <div class="flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full legend-dot" data-color="{{ item.color }}"></div>
-                            <span class="text-2xl text-gray-500 font-medium">{{ item.label }}</span>
+                            <div class="w-5 h-5 rounded-full legend-dot" data-color="{{ item.color }}"></div>
+                            <span class="text-xl text-gray-500 font-medium">{{ item.label }}</span>
                         </div>
                         {% endfor %}
                     </div>
@@ -214,8 +223,7 @@
                     <p class="text-gray-400 text-lg font-medium tracking-wide">
                         16th Annual Conservation in the West Poll
                     </p>
-                    <img src="assets/logo.jpg" alt="State of the Rockies Project"
-                        class="h-10 object-contain opacity-80 mix-blend-multiply">
+                    <img src="assets/logo_new.png" alt="State of the Rockies Project" class="h-10 object-contain">
                 </div>
             </div>
 

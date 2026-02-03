@@ -1,70 +1,93 @@
 # Infographic Generator Templates
 **Project:** State of the Rockies - Conservation in the West 2026
 
-This project contains HTML/JS templates for generating automated infographic cards. The designs are built with a "Hybrid Bright Western" theme, combining clean modern typography with a vibrant nature-inspired color palette.
+Automated infographic generation system for the 2026 Conservation in the West poll. This system converts poll data (CSV) into high-resolution social media graphics (Instagram Portrait and Twitter/Web Landscape) using HTML/JS templates and Playwright.
 
 ## Project Structure
 
-*   **`index.html`**: The main entry point. Contains the HTML structure for both the **Instagram Portrait (1080x1350)** and **Twitter/Web Landscape (1200x630)** layouts.
-*   **`js/main.js`**: Logic for rendering the Donut charts using the ApexCharts library.
-*   **`css/styles.css`**: Custom styles for animations and specific layout overrides not handled by Tailwind.
-*   **`assets/`**: Contains the logo (`logo.jpg`).
+*   **`generate.py`**: The core Python engine. Reads data, merges overrides, renders templates, and takes high-res screenshots.
+*   **`templates/`**:
+    *   **`stacked_bar.html`**: Default template for showing serious vs. non-serious segments.
+    *   **`split_bar.html`**: For choice-based questions (e.g., Energy vs. Conservation).
+    *   **`water_threats.html`**: Grouped list template for multiple threat categories.
+    *   **`q45_donut.html`**: Specialized multi-segment (7+) donut chart template.
+    *   **`index.html`**: Legacy/Donut chart template.
+*   **`exceptions.json`**: Global configuration for question-specific overrides (labels, colors, layout).
+*   **`assets/`**: Brand assets including the "State of the Rockies" logo.
+*   **`output/`**: Generated high-resolution PNGs.
 
-## Design System
+## Configuration & Overrides (`exceptions.json`)
 
-The current design is a **"Hybrid Bright Western"** style:
+The system uses `exceptions.json` to handle the unique requirements of different poll questions without changing the core script.
 
-*   **Typography**: `Inter` (Google Fonts) for a clean, modern, and legible look. Headlines are bold/extrabold.
+### Override Options:
+*   **`chart_type`**: `bar`, `split`, or `donut`.
+*   **`legend_labels`**: Custom text for Seriousness_High, Seriousness_Mid, etc.
+*   **`legend_colors`**: Hex codes for specific segments.
+*   **`hide_subhead`**: Boolean to remove the secondary question text.
+*   **`caption_above_chart`**: Moves the descriptive caption element.
+*   **`subhead`**: Custom subhead text if different from CSV.
+
+## Automatic Styling Rules
+
+The generator includes hardcoded "smart styling" logic to ensure consistent branding:
+
+*   **Keywords**: The words **support** and **oppose** are automatically highlighted with `text-western-teal`, `font-extrabold`, and a `border-b-2 border-western-yellow` style in all captions and subheads.
+*   **State Highlights**: "Utah" and "New Mexico" are automatically styled with `text-western-pop` in headers for relevant questions (Q12-Q14, Q36).
+*   **Opposition Swap**: For Q28, Q29, Q31, Q32, and Q34, the logic automatically prioritizes opposition metrics and labels to match the prompt framing.
+
+## Advanced Data Handling
+
+*   **Grouped Graphics**: The system processes secondary files like `CCpoll 2026 data - WaterThreats.csv` to create aggregate graphics (e.g., Water Threats Grouped).
+*   **White Spacers**: The `Hidden_DK_REF` category uses an invisible white background color. It serves as a structural spacer to ensure all bars/segments sum to 100% width while remaining invisible in the legend.
+*   **Number Parsing**: The system robustly handles empty fields, asterisks (`*`), or dashes (`-`) by defaulting them to 0.
+
+## Design System: "Hybrid Bright Western"
+
+A vibrant, nature-inspired palette designed for clarity and impact.
+
+*   **Typography**: [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts).
+    *   **Headers**: 60px ExtraBold, All-Caps.
+    *   **Percentages**: 128px Bold for primary data points.
 *   **Color Palette**:
-    *   **Teal**: `#0D9488` (Primary Brand Color)
-    *   **Pop Orange**: `#F97316` (Highlight)
-    *   **Sunny Yellow**: `#FACC15` (Accents)
-    *   **Bright Sage**: `#4ADE80` (Supporting Nature Tone)
-    *   **Dark Gray**: `#1F2937` (Text)
-*   **Visual Elements**:
-    *   **Footer**: A clean, "rugged" but simple line drawing of mountain silhouettes on a white background. Includes the "State of the Rockies" logo.
-    *   **Charts**: Thick-ringed Donut charts with a minimalist aesthetic.
+    *   **Teal**: `#0D9488` (Primary/Support)
+    *   **Light Teal/Aqua**: `#2DD4BF` (Secondary segments)
+    *   **Pop Orange**: `#F97316` (Highlight/Underline)
+    *   **Western Yellow**: `#FACC15` (Accents)
+    *   **Gray**: `#D1D5DB` (Oppose/Not a Problem)
+*   **Layouts & Responsive Design**:
+    - **Margins**: All templates use a consistent **90% width** (`max-w-4xl` logic) to ensure content never hits the screen edges.
+    - **Font Scaling**: 
+        - **Instagram (Portrait)**: Uses larger font sizes (80% of Land scale) to ensure mobile readability.
+        - **Landscape**: Uses stabilized font sizes to prevent header/chart overlapping.
+    - **Layout Flags**:
+        - `shrink_chart`: Reduces chart size to make room for exceptionally long captions.
+        - `fixed_stack`: Forces number + subhead into a horizontal block (used for "of westerners are concerned" style questions).
+        - `extra_padding_insta`: Adds vertical whitespace for better balance.
 
-## Current Layout Status (Round 20 Refinements)
+## Setup & Usage
 
-### Instagram Portrait (1080x1350)
-*   **Layout Structure**: Stacked Vertical Flow with Visual Offsetting.
-    *   **Header**: Full-width bold orange underline.
-    *   **Chart**: Massive sized (1050px), shifted Left (`-ml-44`) to create asymmetrical balance.
-    *   **Text Group**: Centered below chart. "63%" is massive; "OPPOSE" is large/bold for hierarchy.
-    *   **Legend**: Absolute positioned on the **Right** side (`right-16`), arranged in vertical rows.
-    *   **Footer**: Pinned to bottom (`absolute bottom-0`) to ensure visibility.
-*   **Visuals**: Clean, white background (Mountains removed).
+### 1. Requirements
+*   Python 3.8+
+*   Playwright (with Chromium)
+*   Jinja2
 
-### Landscape (1200x630)
-*   **Layout**: Symmetrical Split (5/12 Chart vs 7/12 Content).
-*   **Header**: Full-width **Pop Orange** underline.
-    *   **Margins**: Strictly symmetrical `px-16` (64px) on both sides.
-    *   **Typography**: `h1` with `text-wrap: balance` to prevent orphans and distribute text evenly.
-*   **Vertical Balance**:
-    *   **Condensed Header**: Reduced height and lower bottom margin to pull body content upward.
-    *   **Body Centering**: The main content block (chart and text) is vertically centered (`justify-center`) within the remaining space between the header line and the footer.
-*   **Footer**: Pinned to bottom (`absolute bottom-0`).
+```bash
+pip install -r requirements.txt
+playwright install chromium
+```
 
-## Design System & Typography
+### 2. Run Generation
+Ensure your data files are present:
+- `CCpoll 2026 data - TOTALS.csv`
+- `CCpoll 2026 data - WaterThreats.csv`
+- `CCpoll 2026 data - Q45.csv`
 
-The design follows a **"Hybrid Bright Western"** aesthetic:
+Then run:
 
-*   **Typography**: `Inter` (Google Fonts).
-    *   **Headers**: 60px ExtraBold, All-Caps, Tracking-tight. Uses `text-wrap: balance`.
-    *   **Captions**: 30px-48px (scaled), Light/Normal. Uses `text-wrap: pretty` for readability.
-    *   **Percentages**: Massive 128px Bold for immediate impact.
-*   **Color Palette**:
-    *   **Teal**: `#0D9488` (Titles & Primary accents)
-    *   **Pop Orange**: `#F97316` (Underlines & Highlighting)
-    *   **Dark Gray**: `#1F2937` (Main body text)
-*   **Symmetry Rule**: All horizontal gaps must be symmetrical. The left margin of the title must match the right boundary of the underline and the right padding of the legend.
+```bash
+python generate.py
+```
 
-## Usage
+All graphics will be exported to the `/output` folder as both `_instagram.png` and `_landscape.png`.
 
-1.  Open `index.html` to preview the templates.
-2.  Run `python generate.py` to batch-process all poll questions from the CSV data.
-3.  Output is saved to the `/output` directory as high-resolution PNGs.
-
-1.  Open `index.html` in any modern web browser.
-2.  Requires an internet connection for Tailwind CSS and ApexCharts CDNs.

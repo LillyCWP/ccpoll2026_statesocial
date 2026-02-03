@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Threats - Infographic Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        western: {
+                            teal: '#0D9488',
+                            pop: '#F97316',
+                            yellow: '#FACC15',
+                            aqua: '#2DD4BF',
+                            grey: '#D1D5DB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media (max-width: 1150px) {
+            #land-container {
+                display: none !important;
+            }
+
+            #insta-container {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1151px) {
+            #insta-container {
+                display: none !important;
+            }
+
+            #land-container {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans p-10 flex flex-col gap-10 items-center justify-center min-h-screen">
+
+    <!-- Instagram Version -->
+    <div id="insta-container" class="preview-container relative shadow-2xl bg-white"
+        style="width: 540px; height: 675px;">
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col relative pb-24"
+            style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
+
+            <div class="flex-grow flex flex-col justify-center">
+                <div class="px-16 text-center">
+                    <h1 class="text-5xl font-extrabold text-western-teal tracking-tight mb-2 uppercase leading-tight max-w-[90%] mx-auto"
+                        style="color: {{ header_color }}">
+                        {{ question }}</h1>
+                    <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-16"
+                        style="background-color: {{ divider_color }}"></div>
+                    <p class="text-3xl text-gray-500 font-bold uppercase tracking-wide mb-16 px-12">{{ subhead }}</p>
+                </div>
+
+                <div class="flex-grow flex flex-col px-20 space-y-1 justify-center">
+                    {% for item in items %}
+                    <div class="mb-2">
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="text-3xl text-gray-700 font-bold max-w-[80%] leading-none">{{ item.label
+                                }}</span>
+                            <span class="text-3xl font-black text-western-teal">{{ item.big_number }}</span>
+                        </div>
+                        <div class="w-full h-8 bg-gray-100 rounded-full overflow-hidden flex shadow-inner">
+                            <div class="h-full" style="width: {{ item.major }}%; background-color: {{ bar_color_1 }}">
+                            </div>
+                            <div class="h-full" style="width: {{ item.minor }}%; background-color: {{ bar_color_2 }}">
+                            </div>
+                            <div class="h-full bg-gray-200" style="width: {{ item.not_a_threat }}%;">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Legend for Insta -->
+                <div class="flex justify-center gap-10 py-6 border-t border-gray-100 -mt-10">
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-md" style="background-color: {{ bar_color_1 }}"></div>
+                        <span class="text-2xl font-bold text-gray-600">Major Threat</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-md" style="background-color: {{ bar_color_2 }}"></div>
+                        <span class="text-2xl font-bold text-gray-600">Minor Threat</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-6 h-6 rounded-md bg-gray-300"></div>
+                        <span class="text-2xl font-bold text-gray-600">Not a Threat</span>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div
+                    class="absolute bottom-0 left-0 w-full px-12 pb-6 border-t border-gray-50 pt-4 flex items-center justify-between bg-white">
+                    <p class="text-gray-400 text-xl font-medium">16th Annual Conservation in the West Poll</p>
+                    <img src="assets/logo_new.png" alt="Logo" class="h-16">
+                </div>
+            </div>
+        </div>
+
+        <!-- Landscape Version -->
+        <div id="land-container" class="preview-container relative shadow-2xl bg-white"
+            style="width: 720px; height: 378px;">
+            <div id="land-box" class="template-wrapper bg-white flex flex-col pt-10 relative pb-16"
+                style="width: 1200px; height: 630px; transform: scale(0.6); transform-origin: top left;">
+                <div class="px-16 mb-4">
+                    <h1 class="text-5xl font-extrabold text-western-teal tracking-tight uppercase leading-tight mb-2"
+                        style="color: {{ header_color }}">{{
+                        question }}</h1>
+                    <div class="w-full h-1 bg-western-pop rounded-full mb-4"
+                        style="background-color: {{ divider_color }}">
+                    </div>
+                    <p class="text-2xl text-gray-500 font-bold uppercase tracking-wide text-left">{{ subhead }}</p>
+                    <!-- Remove extra flex wrap if needed? No, just ensuring left alignment -->
+                </div>
+
+                <div class="flex-grow grid grid-cols-2 gap-x-16 gap-y-4 px-16 overflow-hidden">
+                    {% for item in items %}
+                    <div class="flex flex-col justify-center">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <span class="text-xl text-gray-700 font-bold max-w-[85%] leading-tight truncate">{{
+                                item.label
+                                }}</span>
+                            <span class="text-2xl font-black text-western-teal">{{ item.big_number }}</span>
+                        </div>
+                        <div class="w-full h-5 bg-gray-100 rounded-full overflow-hidden flex shadow-sm">
+                            <div class="h-full" style="width: {{ item.major }}%; background-color: {{ bar_color_1 }}">
+                            </div>
+                            <div class="h-full" style="width: {{ item.minor }}%; background-color: {{ bar_color_2 }}">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Legend for Landscape -->
+                <div class="flex justify-center gap-12 py-3 border-t border-gray-100 bg-gray-50/50">
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded-sm" style="background-color: {{ bar_color_1 }}"></div>
+                        <span class="text-lg font-bold text-gray-500">Major Threat</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded-sm" style="background-color: {{ bar_color_2 }}"></div>
+                        <span class="text-lg font-bold text-gray-500">Minor Threat</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-4 h-4 rounded-sm bg-gray-300"></div>
+                        <span class="text-lg font-bold text-gray-500">Not a Threat</span>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div
+                    class="absolute bottom-0 left-0 w-full px-12 pb-4 border-t border-gray-100 flex items-center justify-between bg-white pt-2">
+                    <p class="text-gray-400 text-lg font-medium">16th Annual Conservation in the West Poll</p>
+                    <img src="assets/logo_new.png" alt="Logo" class="h-10">
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
