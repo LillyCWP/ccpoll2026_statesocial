@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ question }} - Infographic Generator</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        western: {
+                            teal: '#0D9488', // Teal-600
+                            pop: '#F97316',  // Orange-500
+                            yellow: '#FACC15', // Yellow-400
+                            sage: '#4ADE80', // Green-400
+                            dark: '#1F2937', // Gray-800
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Media Queries for visibility control */
+        @media (max-width: 1150px) {
+            #land-container {
+                display: none !important;
+            }
+
+            #insta-container {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1151px) {
+            #insta-container {
+                display: none !important;
+            }
+
+            #land-container {
+                display: block !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="bg-gray-100 font-sans p-10 flex flex-col gap-10 items-center justify-center min-h-screen">
+
+    <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">
+        {{ poll_data_json | safe }}
+    </div>
+    <script>
+        window.pollData = JSON.parse(document.getElementById('poll-data').textContent);
+    </script>
+
+
+    <!-- Header / Controls -->
+    <div class="text-center mb-8 animate-fade-in">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 tracking-tight">Split Bar Generator</h1>
+        <p class="text-gray-600">Generated for: {{ question }}</p>
+    </div>
+
+    <div id="insta-container" class="preview-container relative shadow-2xl bg-white animate-fade-in"
+        style="width: 540px; height: 675px; animation-delay: 0.1s;">
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-40"
+            style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
+
+            <!-- Header -->
+            <div class="px-16 text-center">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto"
+                    style="color: {{ header_color }}">
+                    {{ question }}
+                </h1>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full {% if extra_padding_insta %}mb-8{% else %}mb-12{% endif %}"
+                    style="background-color: {{ divider_color }}">
+                </div>
+            </div>
+
+            <!-- Chart Area -->
+            <div class="flex-grow flex flex-col justify-center px-16 relative">
+                {% if caption_above_chart %}
+                <!-- Special Layout for Q16/Q27/Q46: Question at top, then stacked bars -->
+                <div class="px-4">
+                    {% if (caption or subhead) %}
+                    <div class="mb-12 text-center">
+                        <p class="text-[2.2rem] text-gray-700 leading-snug font-light italic">
+                            {{ caption if caption else subhead | safe }}
+                        </p>
+                    </div>
+                    {% endif %}
+
+                    <div class="space-y-16">
+                        {% for item in bar_items %}
+                        <!-- Option A -->
+                        <div class="flex flex-col gap-4">
+                            <p class="text-4xl text-gray-700 font-bold leading-tight uppercase tracking-wide">{{
+                                item.label_high
+                                }}</p>
+                            <div class="flex items-center gap-6">
+                                <div class="flex-grow h-16 bg-gray-100 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full"
+                                        style="width: {{ item.major }}%; background-color: {{ bar_color_1 }};"></div>
+                                </div>
+                                <p class="text-[5rem] font-black shrink-0 w-32 text-right leading-none"
+                                    style="color: {{ bar_color_1 }}">{{
+                                    item.major }}%</p>
+                            </div>
+                        </div>
+                        <!-- Option B -->
+                        <div class="flex flex-col gap-4">
+                            <p class="text-4xl text-gray-700 font-bold leading-tight uppercase tracking-wide text-left">
+                                {{
+                                item.label_mid }}</p>
+                            <div class="flex items-center gap-6">
+                                <div class="flex-grow h-16 bg-gray-100 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full"
+                                        style="width: {{ item.minor }}%; background-color: {{ bar_color_2 }};"></div>
+                                </div>
+                                <p class="text-[5rem] font-black shrink-0 w-32 text-right leading-none"
+                                    style="color: {{ bar_color_2 }}">{{
+                                    item.minor }}%</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if not caption_above_chart %}
+                {% for item in bar_items %}
+                <div class="mb-10 last:mb-0">
+                    <div class="flex justify-between items-end mb-2 px-2">
+                        <span class="text-3xl text-gray-700 font-bold max-w-[70%] leading-tight">{{ item.label }}</span>
+                        <div class="flex gap-6">
+                            <span class="text-4xl font-black" style="color: {{ bar_color_1 }}">{{ item.major }}%</span>
+                            <span class="text-4xl font-black" style="color: {{ bar_color_2 }}">{{ item.minor }}%</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-16 bg-gray-100 rounded-full overflow-hidden flex relative">
+                        <!-- Centered Divider -->
+                        <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-white z-10"></div>
+
+                        <!-- Left Bar (Major) - Flexible Width -->
+                        <div class="h-full flex justify-end" style="width: 50%;">
+                            <div style="width: {{ item.major * 2 }}%; background-color: {{ bar_color_1 }};"
+                                class="h-full rounded-l-full"></div>
+                        </div>
+
+                        <!-- Right Bar (Minor) - Flexible Width -->
+                        <div class="h-full flex justify-start" style="width: 50%;">
+                            <div style="width: {{ item.minor * 2 }}%; background-color: {{ bar_color_2 }};"
+                                class="h-full rounded-r-full"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                {% if not caption_above_chart and caption %}
+                <div
+                    class="w-full max-w-4xl text-center {% if extra_padding_insta %}mt-8{% else %}mt-20{% endif %} [text-wrap:pretty]">
+                    <p class="text-4xl text-gray-700 leading-snug font-light">
+                        {{ caption | safe }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-12 pb-6 bg-white border-t border-gray-100 pt-4">
+                    <p class="text-gray-400 text-xl font-medium tracking-wide">16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="../../assets/logo_new.png" alt="State of the Rockies Project" class="h-16 object-contain">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Landscape -->
+    <div id="land-container" class="preview-container relative shadow-2xl bg-white mt-10 animate-fade-in"
+        style="width: 720px; height: 378px; animation-delay: 0.2s;">
+        <div id="land-box" class="template-wrapper bg-white flex flex-col pt-12 relative pb-24"
+            style="width: 1200px; min-height: 630px; overflow: visible; transform: scale(0.6); transform-origin: top left;">
+
+            <!-- Header -->
+            <div class="px-16 mb-8 min-h-[100px]">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]"
+                    style="color: {{ header_color }}">
+                    {{ question }}
+                </h1>
+                <div class="w-full h-1 bg-western-pop rounded-full" style="background-color: {{ divider_color }}"></div>
+            </div>
+
+            <div class="flex-grow flex flex-col justify-start pt-4 px-24">
+                <!-- User request: Q16 Landscape missing contextual "Issues involving..." -->
+                <!-- AND: Prevent duplication for Q27, Q46 (where prompt is already in header) -->
+                {% if caption_above_chart and (caption or subhead) %}
+                <div class="mb-4 text-center px-12">
+                    <p class="text-2xl text-gray-700 leading-tight font-light italic">
+                        {{ caption if caption else subhead | safe }}
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if not caption_above_chart and subhead %}
+                <div class="mb-4 text-left">
+                    <span class="text-2xl text-gray-500 font-bold uppercase tracking-wide text-left">{{ subhead
+                        }}</span>
+                </div>
+                {% endif %}
+
+
+                <div class="grid grid-cols-2 gap-x-20 gap-y-6">
+                    {% for item in legend_items %}
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-baseline min-h-[4rem]">
+                            <span class="text-xl text-gray-700 font-bold max-w-[75%] leading-tight">{{ item.label
+                                }}</span>
+                            <span class="text-3xl font-black text-gray-800 shrink-0">{{ item.value }}%</span>
+                        </div>
+                        <div class="w-full h-8 bg-gray-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full"
+                                style="width: {{ item.value }}%; background-color: {{ item.color }};"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-8 pb-3 border-t border-gray-100 pt-2">
+                    <p class="text-gray-400 text-lg font-medium tracking-wide">16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="../../assets/logo_new.png" alt="State of the Rockies Project" class="h-10 object-contain">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

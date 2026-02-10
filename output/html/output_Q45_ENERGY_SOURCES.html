@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Sources - Infographic Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        western: {
+                            teal: '#0D9488',
+                            pop: '#F97316',
+                            yellow: '#FACC15'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Media Queries for visibility control */
+        @media (max-width: 1150px) {
+            #land-container {
+                display: none !important;
+            }
+
+            #insta-container {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1151px) {
+            #insta-container {
+                display: none !important;
+            }
+
+            #land-container {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 font-sans p-10 flex flex-col items-center justify-center min-h-screen">
+
+    <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">{"series": [63, 40, 26, 26, 24, 9, 7], "labels": ["Solar Power", "Wind Power", "Natural Gas", "Nuclear", "Energy Efficiency", "Oil", "Coal"], "colors": ["#0D9488", "#2DD4BF", "#F97316", "#FB923C", "#FACC15", "#9CA3AF", "#4B5563"]}</div>
+    <script>window.pollData = JSON.parse(document.getElementById('poll-data').textContent);</script>
+
+
+    <!-- Instagram Version -->
+    <div id="insta-container" class="preview-container relative shadow-2xl bg-white"
+        style="width: 540px; height: 675px;">
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-48"
+            style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
+            <div class="px-16 text-center">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight"
+                    style="color: #0D9488">Energy Source Preferences</h1>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full mb-6"
+                    style="background-color: #F97316"></div>
+                <p class="text-3xl text-gray-700 leading-snug px-16">Which of the following sources of energy would you want to encourage the use of in your state?</p>
+            </div>
+
+            <div class="flex-grow flex flex-col items-center justify-center relative mt-4">
+                <div id="chart-portrait" class="w-[750px] -mb-16"></div>
+
+                <div class="grid grid-cols-2 gap-x-12 gap-y-6 mt-16 px-12 justify-center content-center">
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #0D9488"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">63%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Solar Power</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #2DD4BF"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">40%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Wind Power</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #F97316"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">26%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Natural Gas</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #FB923C"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">26%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Nuclear</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #FACC15"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">24%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Energy Efficiency</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #9CA3AF"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">9%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Oil</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full shrink-0" style="background-color: #4B5563"></div>
+                        <div class="flex flex-col">
+                            <span class="text-3xl font-black text-gray-800 leading-none">7%</span>
+                            <span class="text-2xl text-gray-500 font-bold uppercase leading-none">Coal</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div
+                class="absolute bottom-0 left-0 w-full px-12 pb-6 border-t border-gray-100 pt-4 flex items-center justify-between bg-white">
+                <p class="text-gray-400 text-xl font-medium">16th Annual Conservation in the West Poll</p>
+                <img src="../../assets/logo_new.png" alt="Logo" class="h-16">
+            </div>
+        </div>
+    </div>
+
+    <!-- Landscape Version -->
+    <div id="land-container" class="preview-container relative shadow-2xl bg-white"
+        style="width: 720px; height: 378px;">
+        <div id="land-box" class="template-wrapper bg-white flex flex-col pt-8 relative pb-28"
+            style="width: 1200px; height: 630px; transform: scale(0.6); transform-origin: top left;">
+            <div class="px-16 mb-2">
+                <h1 class="text-5xl font-extrabold text-western-teal tracking-tight uppercase leading-tight mb-2"
+                    style="color: #0D9488">Energy Source Preferences</h1>
+                <div class="w-full h-1 bg-western-pop rounded-full mb-4" style="background-color: #F97316">
+                </div>
+                <p class="text-2xl text-gray-700 leading-tight pr-24">Which of the following sources of energy would you want to encourage the use of in your state?</p>
+            </div>
+
+            <div class="flex-grow flex flex-row px-12 items-center">
+                <div class="w-1/2 flex justify-center">
+                    <div id="chart-landscape" class="w-[650px] scale-100"></div>
+                </div>
+                <div class="w-1/2 grid grid-cols-1 gap-y-4 pr-12">
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #0D9488"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">63%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Solar Power</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #2DD4BF"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">40%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Wind Power</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #F97316"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">26%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Natural Gas</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #FB923C"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">26%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Nuclear</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #FACC15"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">24%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Energy Efficiency</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #9CA3AF"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">9%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Oil</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="w-6 h-6 rounded-full shrink-0" style="background-color: #4B5563"></div>
+                        <span class="text-2xl font-black text-gray-800 w-16">7%</span>
+                        <span class="text-lg text-gray-500 font-bold uppercase leading-none">Coal</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div
+                class="absolute bottom-0 left-0 w-full px-12 pb-6 border-t border-gray-100 flex items-center justify-between bg-white pt-3">
+                <p class="text-gray-400 text-lg font-medium">16th Annual Conservation in the West Poll</p>
+                <img src="../../assets/logo_new.png" alt="Logo" class="h-10">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+ID,Issue_Label,Seriousness_High,Seriousness_Mid,Not_a_Problem,Hidden_DK_REF,Big_Number_Label,Subhead,caption,Chart type
+Q1,Loss of habitat for fish and wildlife,53,33,13,1,86%,of westerners believe,loss of habitat for fish and wildlife is a serious problem in their state.,donut
+Q2,Inadequate water supplies,64,23,12,1,87%,of westerners believe,inadequate water supplies are a serious problem in their state.,donut
+Q3,Uncontrollable wildfires,61,28,10,1,89%,of westerners believe,uncontrollable wildfires that threaten homes and property are a serious problem in their state.,donut
+Q4,"Pollution of rivers, lakes, and streams",57,30,12,1,87%,of westerners believe,"pollution of rivers, lakes, and streams is a serious problem in their state.",donut
+Q5,Population declines of fish and wildlife,50,36,12,2,86%,of westerners believe,population declines of fish and wildlife is a serious problem in their state.,donut
+Q6,Loss of natural areas,55,31,13,1,86%,of westerners believe,loss of natural areas is a serious problem in their state.,donut
+Q7,The rising cost of living,85,13,2,0,98%,of westerners believe,the rising cost of living is a serious problem in their state.,donut
+Q8,Climate change,52,23,24,1,75%,of westerners believe,climate change is a serious problem in their state.,donut
+Q9,Impact of oil and gas drilling,42,30,27,1,72%,of westerners believe,"the impact of oil and gas drilling on our land, air, and water is a serious problem in their state.",donut
+Q10,"PFAS in rivers, streams, and drinking water",59,28,11,2,87%,of westerners believe,"PFAS (forever chemicals) in rivers, streams, and drinking water supplies, is a serious problem in their state.",donut
+Q11,"Laws protecting land, water, and wildlife",59,26,14,1,85%,of westerners believe,"rollbacks of laws that protect our land, water, and wildlife is a serious problem in their state.",donut
+Q12,Funding cuts to management of public lands,57,29,13,1,86%,of westerners believe,"funding cuts to management of national parks, forests, and other public lands is a serious problem in their state.",donut
+Q13,UTAH: Condition of the Great Salt Lake,68,25,6,2,93%,of Utahns believe,the condition of the Great Salt Lake is a serious problem.,donut
+Q14,UTAH: Air pollution and smog,68,25,8,0,93%,of Utahns believe,air pollution and smog is a serious problem in their state.,donut
+Q15,Importance of public lands/waters/wildlife,36,50,14,1,85%,of westerners believe,"issues involving public lands, waters, and wildlife are important in deciding whether to support an elected public official.",donut
+Q16,Are public lands partisan?,64,34,2,1,64%,,,split bar
+Q18,Colorado River water usage agreement,45,39,13,3,83%,of westerners support,an agreement that would require all states in the region to reduce their water usage to preserve the health of the Colorado River.,donut
+Q27,National Public Lands Priorities,76,21,3,2,76%,,Which one would you prefer your Member of Congress place more emphasis on in upcoming decisions regarding national public lands? ,split bar
+Q28,Congress overriding local management plans,49,25,25,1,75%,of westerners oppose,"allowing Congress to override local resource management plans developed with community input, in order to increase mining and oil and gas development on national public lands.",donut
+Q29,Fast-tracking oil and gas projects,49,21,29,1,70%,of westerners oppose,"fast-tracking oil, gas, and mining projects on national public lands by reducing environmental reviews and local public input.",donut
+Q30,Companies paying for clean-up,74,15,10,1,89%,of westerners support,"requiring oil and gas companies, rather than taxpayers, to pay for all clean-up and land restoration costs.",donut
+Q31,Access despite community concerns,55,19,25,1,74%,of westerners oppose,"requiring government agencies to allow oil and gas companies access to lands they can develop even if local communities raise concerns about impacts on wildlife, water, or communities.",donut
+Q32,Selling lands for housing development,57,18,24,1,76%,of westerners oppose,selling some national public lands to private companies for housing development.,donut
+Q33,Selling lands for oil and gas development,55,19,24,2,74%,of westerners oppose,"selling some national public lands to private companies for oil, gas, and mining development.",
+Q34,Industrial roads on public lands,46,19,33,2,65%,of westerners oppose,"building industrial roads in undeveloped areas of national public lands for new mines, oil and gas development, or timber harvests.",
+Q35,Protecting dark skies,55,34,10,1,89%,of westerners support,managing public lands to ensure there are more outdoor places free of light pollution to see the stars at night.,donut
+Q36,NEW MEXICO:  Chaco Culture National Historical Park,54,17,28,1,71%,of New Mexicans oppose,removing current protections to allow new oil and gas drilling on public lands around the Chaco Culture National Historical Park.,donut
+Q37,Land and Water Conservation Fund,42,33,20,5,75%,of westerners believe,it is extremely or very important to continue to dedicate funds to protecting places inside the boundaries of our parks and public lands.,donut
+Q38,National monument designations,58,33,7,2,91%,of westerners believe,existing national monument designations for some public lands protected over the last decade should be kept in place.,donut
+Q39,Fewer scientists and biologists,45,37,17,1,82%,of westerners are concerned,that fewer scientists and wildlife biologists are monitoring and caring for fish and wildlife on national public lands.,donut
+Q40,Fewer park rangers and staff,46,37,17,0,83%,of westerners are concerned,that fewer park rangers and other employees are providing visitor services and maintaining national public lands.,donut
+Q41,Fewer wildland fire fighters,64,27,9,0,91%,of westerners are concerned,that fewer wildland fire fighters and support staff are reducing the risk of and fighting fires that threaten national public lands and nearby communities.,donut
+Q42,Removing Clean Water Act protections,51,26,21,2,77%,of westerners believe,removing Clean Water Act protections from smaller streams and seasonal wetlands will have a negative impact on the West.,donut
+Q43,Removing leak prevention requirements,49,19,31,1,68%,of westerners believe,removing the requirement that oil and gas companies use updated equipment to prevent methane leaks will have a negative impact on the West.,donut
+Q44,Rolling back Endangered Species Act protections,45,25,29,1,70%,of westerners believe,rolling back protections for plants and wildlife at danger of becoming extinct will have a negative impact on the West.,donut
+Q46,National energy priorities,72,26,,2,72%,"reducing our need for more coal, oil, and gas by expanding our use of clean, renewable energy that can be generated in the US is the highest priority for meeting America's energy needs.",Which of the following do you think should be the highest priority for meeting America’s energy needs?,split bar

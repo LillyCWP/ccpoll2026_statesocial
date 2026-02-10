@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ question }} - Infographic Generator</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        western: {
+                            teal: '#0D9488', // Teal-600
+                            pop: '#F97316',  // Orange-500
+                            yellow: '#FACC15', // Yellow-400
+                            sage: '#4ADE80', // Green-400
+                            dark: '#1F2937', // Gray-800
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Media Queries for visibility control */
+        @media (max-width: 1150px) {
+            #land-container {
+                display: none !important;
+            }
+
+            #insta-container {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1151px) {
+            #insta-container {
+                display: none !important;
+            }
+
+            #land-container {
+                display: block !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/styles.css">
+</head>
+
+<body class="bg-gray-100 font-sans p-10 flex flex-col gap-10 items-center justify-center min-h-screen">
+
+    <!-- Dynamic Poll Data -->
+    <div id="poll-data" style="display:none">
+        {{ poll_data_json | safe }}
+    </div>
+    <script>
+        window.pollData = JSON.parse(document.getElementById('poll-data').textContent);
+    </script>
+
+
+    <!-- Header / Controls -->
+    <div class="text-center mb-8 animate-fade-in">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2 tracking-tight">Bar Chart Generator</h1>
+        <p class="text-gray-600">Generated for: {{ question }}</p>
+    </div>
+
+    <div id="insta-container" class="preview-container relative shadow-2xl bg-white animate-fade-in"
+        style="width: 540px; height: 675px; animation-delay: 0.1s;">
+        <div id="insta-box" class="template-wrapper overflow-hidden bg-white flex flex-col pt-12 relative pb-40"
+            style="width: 1080px; height: 1350px; transform: scale(0.5); transform-origin: top left;">
+
+            <!-- Header -->
+            <div class="px-16 text-center">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight mb-4 uppercase leading-tight [text-wrap:balance] max-w-[90%] mx-auto"
+                    style="color: {{ header_color }}">
+                    {{ question }}
+                </h1>
+                <div class="w-full h-1 bg-western-pop mx-auto rounded-full {% if shrink_chart %}mb-8{% else %}mb-12{% endif %}"
+                    style="background-color: {{ divider_color }}">
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div
+                class="flex-grow flex flex-col items-center justify-start px-24 {% if shrink_chart %}pt-2{% else %}pt-8{% endif %}">
+
+                <div class="w-full {% if shrink_chart %}mb-8{% else %}mb-16{% endif %} text-center">
+                    <span class="text-5xl text-gray-500 font-bold uppercase tracking-wide leading-tight">{{ subhead
+                        }}</span>
+                </div>
+
+                <!-- Stacked Bar (Full Width) -->
+                <div
+                    class="w-full {% if shrink_chart %}h-32 mb-12{% else %}h-36 mb-20{% endif %} flex rounded-2xl overflow-hidden shadow-lg border-4 border-white ring-1 ring-gray-100">
+                    {% for item in bar_items %}
+                    <div class="h-full flex items-center justify-center text-white text-5xl font-black"
+                        style="width: {{ item.value }}%; background-color: {{ item.color }};">
+                        {% if not item.is_hidden and item.value >= 5 %}{{ item.value }}%{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Legend -->
+                <div class="w-full flex flex-col {% if shrink_chart %}gap-6{% else %}gap-10{% endif %}">
+                    {% for item in legend_items %}
+                    <div class="flex items-center gap-8">
+                        <div class="w-16 h-16 rounded-xl shrink-0 shadow-sm" style="background-color: {{ item.color }}">
+                        </div>
+                        <span class="text-4xl text-gray-700 font-bold leading-tight">{{ item.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Caption if exists -->
+                {% if caption %}
+                <div
+                    class="w-full max-w-4xl text-center {% if shrink_chart %}mt-10{% else %}mt-20{% endif %} [text-wrap:pretty]">
+                    <p class="text-4xl text-gray-700 leading-snug font-light">
+                        {{ caption | safe }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-12 pb-6 bg-white border-t border-gray-100 pt-4">
+                    <p class="text-gray-400 text-xl font-medium tracking-wide">16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="../../assets/logo_new.png" alt="State of the Rockies Project" class="h-16 object-contain">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Landscape: 1200x630 scaled to 0.6 (720x378) -->
+    <div id="land-container" class="preview-container relative shadow-2xl bg-white mt-10 animate-fade-in"
+        style="width: 720px; height: 378px; animation-delay: 0.2s;">
+        <div id="land-box" class="template-wrapper bg-white flex flex-col pt-12 relative pb-24"
+            style="width: 1200px; min-height: 630px; overflow: visible; transform: scale(0.6); transform-origin: top left;">
+
+            <!-- Header: Full-width Underline Style -->
+            <div class="px-16 mb-8 min-h-[100px]">
+                <h1 class="text-6xl font-extrabold text-western-teal tracking-tight uppercase leading-[0.9] mb-4 [text-wrap:balance]"
+                    style="color: {{ header_color }}">
+                    {{ question }}
+                </h1>
+                <div class="w-full h-1 bg-western-pop rounded-full" style="background-color: {{ divider_color }}"></div>
+            </div>
+
+            <div class="flex-grow flex flex-col justify-center px-24">
+                <div class="mb-6 text-left">
+                    <span class="text-3xl text-gray-500 font-bold uppercase tracking-wide text-left">{{ subhead
+                        }}</span>
+                </div>
+
+                <div
+                    class="w-full h-20 flex rounded-xl overflow-hidden shadow-md mb-8 border-2 border-white ring-1 ring-gray-100">
+                    {% for item in legend_items %}
+                    <div class="h-full flex items-center justify-center text-white text-3xl font-black"
+                        style="width: {{ item.value }}%; background-color: {{ item.color }};">
+                        {% if item.value >= 5 %}{{ item.value }}%{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="flex flex-row gap-10">
+                    {% for item in legend_items %}
+                    <div class="flex items-center gap-3">
+                        <div class="w-7 h-7 rounded-md shrink-0 shadow-sm" style="background-color: {{ item.color }}">
+                        </div>
+                        <span class="text-xl text-gray-700 font-bold">{{ item.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if caption %}
+                <div class="mt-8 text-center px-12">
+                    <p class="text-3xl text-gray-700 leading-tight font-light">
+                        {{ caption | safe }}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer Section -->
+            <div class="absolute bottom-0 left-0 w-full z-20 bg-white">
+                <div
+                    class="w-full flex items-center justify-between z-20 relative px-8 pb-3 border-t border-gray-100 pt-2">
+                    <p class="text-gray-400 text-lg font-medium tracking-wide">16th Annual Conservation in the West Poll
+                    </p>
+                    <img src="../../assets/logo_new.png" alt="State of the Rockies Project" class="h-10 object-contain">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
